@@ -2,7 +2,7 @@ const fs = require("fs");
 const csv = require("csv-parser");
 
 const matchIds2015 = [];
-const bowlerStats = {};
+const bowlerEconomy = {};
 
 fs.createReadStream("../data/matches.csv")
   .pipe(csv())
@@ -21,22 +21,22 @@ fs.createReadStream("../data/matches.csv")
           const wideRuns = parseInt(row.wide_runs, 10) || 0;
           const noBallRuns = parseInt(row.noball_runs, 10) || 0;
 
-          if (!bowlerStats[bowler]) {
-            bowlerStats[bowler] = { runs: 0, balls: 0 };
+          if (!bowlerEconomy[bowler]) {
+            bowlerEconomy[bowler] = { runs: 0, balls: 0 };
           }
 
-          bowlerStats[bowler].runs += totalRuns;
+          bowlerEconomy[bowler].runs += totalRuns;
 
           if (wideRuns === 0 && noBallRuns === 0) {
-            bowlerStats[bowler].balls += 1;
+            bowlerEconomy[bowler].balls += 1;
           }
         }
       })
       .on("end", () => {
         const economyRates = {};
 
-        for (const bowler in bowlerStats) {
-          const { runs, balls } = bowlerStats[bowler];
+        for (const bowler in bowlerEconomy) {
+          const { runs, balls } = bowlerEconomy[bowler];
           const overs = balls / 6;
           const economy = +(runs / overs).toFixed(2);
           economyRates[bowler] = economy;
